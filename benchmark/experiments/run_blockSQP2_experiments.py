@@ -94,23 +94,54 @@ opt_rr_scaling = blockSQP2.SQPoptions(
     automatic_scaling = True
 )
 
+opt_DFP = blockSQP2.SQPoptions(
+    max_conv_QPs = 4,
+    conv_strategy = 'reduced_regularization',
+    fallback_approx = 'DFP',
+    par_QPs = True,
+    automatic_scaling = True
+    )
 
-opt_full = blockSQP2.SQPoptions(
+
+
+opt_SR1_BFGS = blockSQP2.SQPoptions(
+    max_conv_QPs = 1,
+    hess_approx = 'SR1',
+    fallback_approx = 'BFGS'
+)
+
+opt_SR1_DFP = blockSQP2.SQPoptions(
+    max_conv_QPs = 1,
+    hess_approx = 'SR1',
+    fallback_approx = 'DFP'
+)
+
+opt_full_BFGS = blockSQP2.SQPoptions(
     max_conv_QPs = 4,
     conv_strategy = 'reduced_regularization',
     par_QPs = True,
-    max_filter_overrides = 2,
     automatic_scaling = True,
+    hess_approx = 'SR1',
+    fallback_approx = 'BFGS'
+    )
+
+opt_full_DFP = blockSQP2.SQPoptions(
+    max_conv_QPs = 4,
+    conv_strategy = 'reduced_regularization',
+    par_QPs = True,
+    automatic_scaling = True,
+    hess_approx = 'SR1',
+    fallback_approx = 'DFP'
     )
 
 
 use_condensing = True
 
-#Select option sets to test for
 Experiments = [ 
-                # (opt_SR1_BFGS, "SR1-BFGS (parallel)"),
-                (opt_rr, "reduced regularization, no scaling"),
-                (opt_rr_scaling, "reduced regularization, scaling")
+                (opt_SR1_BFGS, "SR1 - BFGS"),
+                (opt_SR1_DFP, "SR1 - DFP"),
+                # (opt_BFGS_full, "BFGS - reduced regularization, scaling"),
+                # (opt_DFP_full, "DFP - reduced_regularization, scaling")
                ]
 
 
