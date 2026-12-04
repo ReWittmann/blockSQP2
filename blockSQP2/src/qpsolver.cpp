@@ -50,6 +50,7 @@ std::ostream& operator<<(std::ostream &os, QPresults qpres){
     return os << "\"" << to_string(qpres) << "\"";
 }
 
+BasicQPsolver::BasicQPsolver(): threads(nullptr), threads_own(false){}
 BasicQPsolver::~BasicQPsolver(){if (threads_own) delete threads;}
 
 void BasicQPsolver::set_hotstart_point(BasicQPsolver *hot_QP){return;};

@@ -81,6 +81,7 @@ class BasicQPsolver{
     BasicThreadHandler *threads;
     bool threads_own;
     
+    BasicQPsolver();
     virtual ~BasicQPsolver();
     
     virtual void set_lin(const Matrix &grad_obj) = 0;

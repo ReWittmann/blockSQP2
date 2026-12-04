@@ -941,6 +941,14 @@ CDLEXP void delete_Sparse_Matrix(void *ptr){
     delete static_cast<Sparse_Matrix *>(ptr);
 }
 
+CDLEXP int Sparse_Matrix_m(void *ptr){
+    return static_cast<Sparse_Matrix *>(ptr)->m;
+}
+
+CDLEXP int Sparse_Matrix_n(void *ptr){
+    return static_cast<Sparse_Matrix *>(ptr)->n;
+}
+
 CDLEXP int Sparse_Matrix_nnz(void *ptr){
     return static_cast<Sparse_Matrix *>(ptr)->colind[static_cast<Sparse_Matrix *>(ptr)->n];
 }

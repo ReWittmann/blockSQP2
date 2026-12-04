@@ -468,7 +468,7 @@ RestorationResults SQPmethod::feasibilityRestorationPhase(){
             //Relax state bounds as well. More expensive, may be requires for some problems (but we have seen no example yet)
             // rest_prob = std::make_unique<CondensableRestorationProblem>(prob, vars->xi, param->rest_rho, param->rest_zeta);
         }
-        
+        rest_prob->threadHandler = threads;
         rest_method = std::make_unique<SQPmethod>(rest_prob.get(), rest_param.get(), rest_stats.get());
         rest_method->init();
     }

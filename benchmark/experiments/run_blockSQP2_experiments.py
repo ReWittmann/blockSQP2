@@ -138,9 +138,9 @@ opt_full_DFP = blockSQP2.SQPoptions(
 use_condensing = True
 
 Experiments = [ 
-                (opt_SR1_BFGS, "SR1 - BFGS"),
-                (opt_SR1_DFP, "SR1 - DFP"),
-                # (opt_BFGS_full, "BFGS - reduced regularization, scaling"),
+                # (opt_SR1_BFGS, "SR1 - BFGS"),
+                # (opt_SR1_DFP, "SR1 - DFP"),
+                (opt_full_BFGS, "BFGS - reduced regularization, scaling"),
                 # (opt_DFP_full, "DFP - reduced_regularization, scaling")
                ]
 

@@ -53,6 +53,8 @@ def create_prob_cond(OCprob : OCProblems.OCProblem):
     prob.set_bounds(OCprob.lb_var, OCprob.ub_var, OCprob.lb_con, OCprob.ub_con)
     prob.lam_start = np.zeros(prob.nVar + prob.nCon, dtype = np.float64).reshape(-1)
     prob.vblocks = vBlocks
+    prob.vgroup_types = OCprob.vgroup_types
+    prob.vgroup_ind = OCprob.vgroup_ind
     
     return prob, cond
 
