@@ -57,6 +57,8 @@ add_library(qpOASES STATIC
 	${qpOASES_MODDED_DIR}/src/QProblem.cpp            
 	${qpOASES_MODDED_DIR}/src/SolutionAnalysis.cpp
 	)
+option(qpOASES_UNITY_BUILD "Enable unity build for qpOASES" ON)
+set_target_properties(qpOASES PROPERTIES UNITY_BUILD ${qpOASES_UNITY_BUILD} UNITY_BUILD_BATCH_SIZE 20)
 
 #MUMPS LINEAR SOLVER
 target_compile_definitions(qpOASES PUBLIC SOLVER_MUMPS PRIVATE __NO_COPYRIGHT__
@@ -118,6 +120,8 @@ add_library(blockSQP2 STATIC
 	blockSQP2/src/task.cpp
 	blockSQP2/src/blasfeo_helpers.cpp
    	)
+option(blockSQP2_UNITY_BUILD "Enable unity build for blockSQP2" ON)
+set_target_properties(blockSQP2 PROPERTIES UNITY_BUILD ${blockSQP2_UNITY_BUILD} UNITY_BUILD_BATCH_SIZE 25)
 target_compile_definitions(blockSQP2 PRIVATE QPSOLVER_QPOASES 
 						SOLVER_MUMPS
 						BSQP_PAR_QPS_DISABLED 
