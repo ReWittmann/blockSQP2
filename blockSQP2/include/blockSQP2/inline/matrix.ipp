@@ -34,10 +34,7 @@ inline const Matrix &Matrix::Initialize(double val) const{
 
 
 
-#define BSQP_SMALLMULT
-
-
-#ifndef BSQP_SMALLMULT
+#ifdef BSQP_NOSMALLMULT
 
 inline void mult(const Matrix &M1, const Matrix &M2, Matrix &M3){
     #ifdef MATRIX_DEBUG
@@ -85,7 +82,7 @@ inline void Tmult_to(const Matrix &M1, const Matrix &M2, const Matrix &M3, doubl
     BSQP_CBLAS_DGEMM(CblasColMajor, CblasTrans, CblasNoTrans, M1.n, M2.n, M1.m, 1.0, M1.array, M1.ldim, M2.array, M2.ldim, beta, M3.array, M3.ldim);
 }
 
-#else //defined(BSQP_SMALLMULT) 
+#else //!defined(BSQP_NOSMALLMULT) 
 
 
 template<int M, int N> inline double (*rcst(double *ptr))[M*N]{return reinterpret_cast<double (*)[M*N]>(ptr);}
